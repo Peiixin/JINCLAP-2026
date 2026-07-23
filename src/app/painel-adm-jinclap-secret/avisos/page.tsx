@@ -1,0 +1,13 @@
+"use client";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { Aviso } from "@/lib/types";
+import { Plus, Trash2, Pin, Eye, EyeOff } from "lucide-react";
+export default function AdminAvisos() {
+  const sb = useMemo(() => createClient(), []);
+  const [avisos, setAvisos] = useState<Aviso[]>([]); const [titulo, setTitulo] = useState(""); const [mensagem, setMensagem] = useState(""); const [tipo, setTipo] = useState("geral");
+  const carregar = useCallback(async () => { const { data } = await sb.from("avisos").select("*").order("fixado", { ascending: false }).order("created_at", { ascending: false }); setAvisos((data ?? []) as Aviso[]); }, [sb]);
+  useEffect(() => { carregar(); }, [carregar]);
+  async function criar(e: React.FormEvent) { e.preventDefault(); await sb.from("avisos").insert({ titulo, mensagem, tipo }); setTitulo(""); setMensagem(""); carregar(); }
+  return (<div className="space-y-6"><h1 className="font-display text-2xl font-black">Avisos</h1><form onSubmit={criar} className="card space-y-3 p-4"><input placeholder="Título" value={titulo} onChange={(e) => setTitulo(e.target.value)} required /><textarea placeholder="Mensagem" rows={3} value={mensagem} onChange={(e) => setMensagem(e.target.value)} required /><div className="flex gap-2"><select value={tipo} onChange={(e) => setTipo(e.target.value)} className="!w-auto"><option value="geral">Geral</option><option value="horario">Mudança de horário</option><option value="local">Mudança de local</option><option value="suspensao">Suspensão</option><option value="urgente">Urgente</option></select><button className="btn-primary !px-4 !py-2 text-sm"><Plus size={16} /> Publicar</button></div></form><div className="space-y-2">{avisos.map((a) => (<div key={a.id} className="card flex items-start gap-3 p-4"><div className="min-w-0 flex-1"><p className="font-bold">{a.titulo} {!a.publicado && <span className="text-xs text-muted">(oculto)</span>}</p><p className="text-sm text-muted">{a.mensagem}</p></div><button title="Fixar" onClick={async () => { await sb.from("avisos").update({ fixado: !a.fixado }).eq("id", a.id); carregar(); }} className={`p-1.5 ${a.fixado ? "text-accent" : "text-muted"}`}><Pin size={16} /></button><button title="Mostrar/ocultar" onClick={async () => { await sb.from("avisos").update({ publicado: !a.publicado }).eq("id", a.id); carregar(); }} className="p-1.5 text-muted">{a.publicado ? <Eye size={16} /> : <EyeOff size={16} />}</button><button title="Excluir" onClick={async () => { if (confirm("Excluir aviso?")) { await sb.from("avisos").delete().eq("id", a.id); carregar(); } }} className="p-1.5 text-red-400"><Trash2 size={16} /></button></div>))}</div></div>);
+}

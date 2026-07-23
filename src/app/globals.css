@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ARENA INTERCLASSE — Design tokens
+   ============================================================ */
+@theme {
+  --color-bg: #050816;        /* fundo principal */
+  --color-header: #0b1f4d;    /* header / footer — azul institucional */
+  --color-card: #132c6b;      /* cards, tabelas e modais — azul secundário */
+  --color-card-2: #0e2258;    /* superfícies internas (inputs, chips) */
+  --color-primary: #e1261c;   /* vermelho competição — botões e placares */
+  --color-accent: #ff5a36;    /* laranja energia — hover, glow, destaques */
+  --color-txt: #f4f7fb;       /* branco gelo */
+  --color-muted: #aeb8d0;     /* cinza metálico */
+  --color-line: #aeb8d02e;    /* bordas (cinza metálico translúcido) */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(60rem 42rem at 85% -10%, #0b1f4d99, transparent 60%),
+    radial-gradient(50rem 36rem at -12% 35%, #e1261c14, transparent 55%),
+    var(--color-bg);
+  background-attachment: fixed;
+  color: var(--color-txt);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+/* ============================================================
+   Superfícies
+   ============================================================ */
+.card {
+  background: linear-gradient(165deg, #17337d 0%, #132c6b 45%, #102759 100%);
+  border: 1px solid var(--color-line);
+  border-radius: 1.125rem; /* 18px */
+  box-shadow: 0 10px 30px #02040f59;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card-hover:hover {
+  border-color: #ff5a3680;
+  box-shadow: 0 12px 34px #02040f80, 0 0 22px #ff5a361f;
+  transform: translateY(-2px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 9999px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   Botões
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #e1261c, #b81d14);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px #e1261c40;
+  transition: box-shadow 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ff5a36, #e1261c);
+  box-shadow: 0 8px 28px #ff5a3666;
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0) scale(0.98); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-line);
+  background: #0e225880;
+  color: var(--color-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 1rem;
+  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+.btn-ghost:hover {
+  color: var(--color-txt);
+  border-color: #ff5a3699;
+  box-shadow: 0 0 18px #ff5a361a;
+}
+
+button { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease; }
+button:active { transform: scale(0.98); }
+
+/* ============================================================
+   Formulários
+   ============================================================ */
+input,
+select,
+textarea {
+  background: var(--color-card-2);
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  color: var(--color-txt);
+  font-size: 0.9rem;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px #ff5a3626;
+}
+
+::placeholder { color: #aeb8d099; }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection { background: #ff5a3659; }
+
+/* ============================================================
+   Títulos de seção — barra vermelho→laranja
+   ============================================================ */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.section-title::before {
+  content: "";
+  flex: none;
+  width: 0.3rem;
+  height: 1.35rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #e1261c, #ff5a36);
+  box-shadow: 0 0 12px #ff5a3666;
+}
+
+/* ============================================================
+   Placar & efeitos
+   ============================================================ */
+.placar-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.65rem;
+  background: linear-gradient(135deg, #e1261c, #c11f16);
+  color: #fff;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 16px #e1261c59;
+}
+
+.glow-text { text-shadow: 0 0 18px #ff5a3673; }
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot {
+  animation: pulse-live 1.2s ease-in-out infinite;
+  box-shadow: 0 0 10px #ff5a36;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-fade-up { animation: fade-up 0.5s ease both; }
+
+/* ============================================================
+   Scrollbars (tabelas e chaveamentos)
+   ============================================================ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #132c6b transparent;
+}
+*::-webkit-scrollbar { height: 8px; width: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: #132c6b;
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover { background: #ff5a3699; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
